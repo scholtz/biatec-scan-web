@@ -1,4 +1,7 @@
-import { APPLICATION_ROUTE_PATH } from "../utils/applicationTabs";
+import {
+  ADDRESS_APP_ID_REDIRECT,
+  APPLICATION_ROUTE_PATH,
+} from "../utils/applicationTabs";
 import { walletReady } from "../wallet/walletReady";
 import { createRouter, createWebHistory } from "vue-router";
 import Assets from "../views/Assets.vue";
@@ -145,6 +148,7 @@ const router = createRouter({
       component: () => import("../views/TransactionDetails.vue"),
       props: true,
     },
+    ADDRESS_APP_ID_REDIRECT,
     {
       path: "/address/:address",
       name: "AddressDetails",
