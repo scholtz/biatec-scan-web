@@ -60,3 +60,9 @@ for (const route of routes) {
     expect(pageErrors, `page errors on ${route.path}`).toEqual([]);
   });
 }
+
+// CoinGecko links pools as /address/<application id>.
+test("numeric /address/ link redirects to the application page", async ({ page }) => {
+  await page.goto("/address/3725020876");
+  await expect(page).toHaveURL(/\/application\/3725020876$/);
+});
