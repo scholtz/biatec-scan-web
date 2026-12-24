@@ -28,12 +28,11 @@ import {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(root, "public/og");
 
-// Inline the brand mark; drop the XML-ish attributes that are meaningless
-// once the <svg> is embedded in HTML.
-const logoSvg = readFileSync(resolve(root, "src/assets/logo.svg"), "utf8")
-  .replace(/<\?xml[^>]*\?>/, "")
-  .replace(/\s(?:inkscape|sodipodi):[\w-]+="[^"]*"/g, "")
-  .replace(/\sxmlns:(?:inkscape|sodipodi)="[^"]*"/g, "");
+// The official Biatec Scan badge, embedded as an image: it must not be
+// restyled, and its gradients rely on ids that should stay in their own document.
+const logoSrc = `data:image/svg+xml;base64,${readFileSync(
+  resolve(root, "src/assets/brand/scan-v2-color.svg"),
+).toString("base64")}`;
 
 /** Inter weights the design uses: requested from Google Fonts and verified as loaded. */
 const FONT_WEIGHTS = [400, 500, 600, 700, 800];
@@ -164,15 +163,7 @@ function html(variant: OgImageVariant): string {
     padding: 56px 64px 52px;
   }
   .left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .brand { display: flex; align-items: center; gap: 18px; }
-  .tile {
-    width: 76px; height: 76px; border-radius: 20px; padding: 9px;
-    background: linear-gradient(120deg, #ffffff 0%, #bfdbfe 100%);
-    box-shadow: 0 12px 34px rgba(37, 99, 235, 0.55);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .tile svg { width: 100%; height: 100%; display: block; }
-  .name { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+  .logo { display: block; align-self: flex-start; height: 76px; width: auto; }
   .headline {
     margin-top: 46px;
     font-weight: 800; letter-spacing: -0.035em; line-height: 1.04;
@@ -236,10 +227,7 @@ function html(variant: OgImageVariant): string {
   <div class="grid"></div>
   <div class="layout">
     <div class="left">
-      <div class="brand">
-        <div class="tile">${logoSvg}</div>
-        <div class="name">Biatec Scan</div>
-      </div>
+      <img class="logo" src="${logoSrc}" alt="" />
       <h1 class="headline">
         <span class="net">${variant.label}</span>
         <span class="what">DEX Explorer</span>
@@ -296,6 +284,10 @@ async function main(): Promise<void> {
           );
           if (missing.length > 0) {
             return `the Inter web font did not load for weight(s) ${missing.join(", ")} (no network access to Google Fonts, or the design no longer uses that weight - then drop it from FONT_WEIGHTS)`;
+          }
+          const logo = document.querySelector<HTMLImageElement>(".logo");
+          if (!logo?.complete || logo.naturalWidth === 0) {
+            return "the logo did not load";
           }
           // Shrink the headline until the network name fits on one line.
           const headline = document.querySelector<HTMLElement>(".headline");

@@ -15,6 +15,10 @@
   --color-primary-900: #1e3a8a;
   --color-primary-950: #172554;
 
+  /* Biatec Scan brand palette (https://www.biatec.io/branding): "Tint" for
+     accents on dark backgrounds; the light theme switches to "Mid". */
+  --color-brand-accent: #9aeaf8;
+
   --color-dark-50: #f8fafc;
   --color-dark-100: #f1f5f9;
   --color-dark-200: #e2e8f0;
@@ -67,6 +71,8 @@ html {
   color-scheme: light;
 
   --color-white: #0f172a;
+
+  --color-brand-accent: #0f3a4d;
 
   --color-dark-950: #f8fafc;
   --color-dark-900: #f1f5f9;

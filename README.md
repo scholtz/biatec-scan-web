@@ -103,6 +103,16 @@ variant in `socialMeta.ts`) with:
 pnpm generate:og-images   # needs Playwright's Chromium + network access (Inter font)
 ```
 
+### Logo and favicons
+
+The logo files in `src/assets/brand/` are the official v2 Biatec Scan files from
+the [Biatec brand guide](https://www.biatec.io/branding); do not edit them. The
+favicons and app icons in `public/` are exported from the icon file:
+
+```bash
+pnpm generate:favicons    # needs Playwright's Chromium
+```
+
 ### Backend API client
 
 The typed Axios client in `src/api/` is generated from the backend's Swagger

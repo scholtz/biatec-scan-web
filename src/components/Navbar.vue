@@ -4,17 +4,22 @@
   >
     <div class="mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
-        <div class="flex items-center space-x-8 min-w-0">
-          <router-link to="/" class="flex items-center space-x-3 min-w-0 xl:shrink-0">
-            <div
-              class="w-8 h-8 shrink-0 bg-linear-to-r from-[#ffffff] to-[#bfdbfe] rounded-lg flex items-center justify-center"
-            >
-              <img src="../assets/logo.svg" alt="Logo" class="w-7 h-7" />
-            </div>
+        <div class="flex items-center xl:space-x-8 min-w-0">
+          <router-link to="/" class="flex items-center space-x-2 sm:space-x-3 min-w-0 pr-1 xl:pr-0 xl:shrink-0">
+            <!-- Official badge, 40px high: the brand rules forbid showing it
+                 narrower than 120px. It already spells out "Biatec Scan", so
+                 the text next to it is only the network. -->
+            <img
+              src="../assets/brand/scan-v2-color.svg"
+              :alt="SITE_NAME"
+              width="125"
+              height="40"
+              class="h-10 w-auto max-w-none shrink-0"
+            />
             <span
-              class="text-base sm:text-xl font-bold truncate xl:overflow-visible bg-linear-to-r from-primary-500 to-primary-600 bg-clip-text text-transparent"
+              class="min-w-0 text-sm sm:text-xl leading-tight font-bold wrap-break-word sm:truncate xl:overflow-visible text-brand-accent"
             >
-              Biatec {{ networkLabel }} Scan
+              {{ networkLabel }}
             </span>
           </router-link>
 
@@ -215,6 +220,7 @@
 import { defineAsyncComponent, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { networkLabel } from "../config/env";
+import { SITE_NAME } from "../config/siteIdentity";
 import { isSwapAvailable } from "../swap/availability";
 import ExplorerSearchBox from "./ExplorerSearchBox.vue";
 import ThemeSwitcher from "./ThemeSwitcher.vue";
