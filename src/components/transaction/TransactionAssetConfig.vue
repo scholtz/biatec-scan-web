@@ -57,7 +57,7 @@
           >
             <span class="text-gray-400 text-sm">{{ $t("common.name") }}:</span>
             <span class="text-white col-span-2">{{
-              transaction.assetConfigTransaction.params.name
+              safeText(transaction.assetConfigTransaction.params.name)
             }}</span>
           </div>
           <div
@@ -68,7 +68,7 @@
               >{{ $t("common.unitName") }}:</span
             >
             <span class="text-white col-span-2">{{
-              transaction.assetConfigTransaction.params.unitName
+              safeText(transaction.assetConfigTransaction.params.unitName)
             }}</span>
           </div>
           <div
@@ -103,8 +103,15 @@
               target="_blank"
               class="text-orange-400 hover:text-orange-300 col-span-2 break-all"
             >
-              {{ transaction.assetConfigTransaction.params.url }}
+              {{ safeText(transaction.assetConfigTransaction.params.url) }}
             </a>
+            <p
+              v-if="safeText(transaction.assetConfigTransaction.params.url) !== transaction.assetConfigTransaction.params.url"
+              class="text-xs text-amber-400 col-span-3"
+              role="note"
+            >
+              {{ $t("settings.contentFilter.hiddenNotice") }}
+            </p>
           </div>
         </div>
 
@@ -197,6 +204,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../../composables/useContentFilter";
 import { PropType } from "vue";
 import algosdk from "algosdk";
 

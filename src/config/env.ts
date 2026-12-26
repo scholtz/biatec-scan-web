@@ -89,8 +89,11 @@ export const chartsBaseUrl: string =
 export function assetChartUrl(
   assetId: number | string | bigint,
   theme: "light" | "dark" = "dark",
+  contentFilter: boolean = true,
 ): string {
-  return `${chartsBaseUrl}/?interval=4H&assetA=${assetId}&theme=${theme}`;
+  // The widget renders asset names itself and filters them unless told not to.
+  const filter = contentFilter ? "" : "&contentFilter=off";
+  return `${chartsBaseUrl}/?interval=4H&assetA=${assetId}&theme=${theme}${filter}`;
 }
 
 /** SignalR realtime hub, served from the same API host. */

@@ -43,16 +43,22 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { algorandService } from "../../services/algorandService";
-import { assetLabel, loadSwapAssetInfo } from "../../swap/assetInfo";
+import {
+  assetLabel,
+  loadSwapAssetInfo,
+  type SwapAssetInfo,
+} from "../../swap/assetInfo";
 import type { SwapRouteHop, SwapRouteInfo } from "../../swap/types";
 
 const props = defineProps<{ route: SwapRouteInfo }>();
 
-const names = ref(new Map<string, string>());
+// Asset infos, not labels: the label is built at render time.
+const names = ref(new Map<string, SwapAssetInfo>());
 const algod = algorandService.getAlgodClient();
 
 function unit(id: bigint): string {
-  return names.value.get(id.toString()) ?? `#${id}`;
+  const info = names.value.get(id.toString());
+  return info ? assetLabel(info) : `#${id}`;
 }
 
 function poolSummary(hop: SwapRouteHop): string {
@@ -71,14 +77,13 @@ async function resolveNames(): Promise<void> {
     }
   }
   const entries = await Promise.all(
-    [...ids].map(async (id): Promise<[string, string]> => [
-      id.toString(),
-      await loadSwapAssetInfo(id, algod)
-        .then(assetLabel)
-        .catch(() => `#${id}`),
-    ])
+    [...ids].map((id) =>
+      loadSwapAssetInfo(id, algod)
+        .then((info): [string, SwapAssetInfo][] => [[id.toString(), info]])
+        .catch(() => [])
+    )
   );
-  names.value = new Map(entries);
+  names.value = new Map(entries.flat());
 }
 
 watch(() => props.route, () => void resolveNames(), { immediate: true });

@@ -115,6 +115,8 @@ export interface DecodedAbiArg {
   desc?: string;
   kind: "value" | "transaction" | "account" | "application" | "asset" | "error";
   formatted: string;
+  /** The type holds ABI strings (also inside a struct or tuple): sender-written text. */
+  containsText?: boolean;
   reference?: ReferenceLink;
   error?: string;
 }
@@ -293,6 +295,8 @@ export function decodeMethodArgs(
       desc: arg.desc,
       kind: "value",
       formatted: formatAbiValue(rawValue),
+      // Decoding succeeded, so the struct names resolve without a cycle.
+      containsText: resolveArc56Type(arg.type, contract.structs).includes("string"),
     });
   });
 

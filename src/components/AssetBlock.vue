@@ -65,7 +65,7 @@
         <div class="flex justify-between items-center">
           <span class="text-xs text-gray-400">Unit</span>
           <span class="text-sm text-white">
-            {{ asset.params?.unitName || "-" }}
+            {{ safeText(asset.params?.unitName || "") || "-" }}
           </span>
         </div>
       </div>
@@ -116,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../composables/useContentFilter";
 import { computed, ref } from "vue";
 import type { BiatecAsset } from "../api/models";
 import { favoriteService } from "../services/favoriteService";
@@ -146,8 +147,7 @@ const assetImageUrl = computed(() => {
 
 const assetName = computed(() => {
   return (
-    props.asset.params?.name ||
-    props.asset.params?.unitName ||
+    safeText(props.asset.params?.name || props.asset.params?.unitName || "") ||
     `Asset ${props.asset.index}`
   );
 });

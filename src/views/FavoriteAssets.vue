@@ -94,17 +94,17 @@
                   class="text-sm text-white hover:text-blue-300 truncate block"
                   @click.stop
                 >
-                  {{ a.params?.name || a.params?.unitName || t("favorites.assetPrefix") + a.index }}
+                  {{ safeText(a.params?.name || a.params?.unitName || '') || t("favorites.assetPrefix") + a.index }}
                 </RouterLink>
                 <div class="text-[10px] text-gray-400 truncate font-mono md:hidden">
-                  #{{ a.index }} • {{ a.params?.unitName || "-" }}
+                  #{{ a.index }} • {{ safeText(a.params?.unitName || '') || "-" }}
                 </div>
               </div>
               <CopyToClipboard
                 @click.stop
                 :text="a.index.toString()"
-                :toast-message="`Copied ${a.params?.name || a.params?.unitName || 'Asset'} asset ID: ${a.index}`"
-                :title="`Copy ${a.params?.name || a.params?.unitName || 'Asset'} asset id: ${a.index}`"
+                :toast-message="`Copied ${safeText(a.params?.name || a.params?.unitName || '') || 'Asset'} asset ID: ${a.index}`"
+                :title="`Copy ${safeText(a.params?.name || a.params?.unitName || '') || 'Asset'} asset id: ${a.index}`"
               />
             </div>
           </template>
@@ -272,6 +272,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../composables/useContentFilter";
 import { reactive, onMounted, onUnmounted, computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";

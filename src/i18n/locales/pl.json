@@ -611,6 +611,11 @@
     "switchToDark": "Przełącz na ciemny motyw"
   },
   "settings": {
+    "contentFilter": {
+      "label": "Ukrywaj nieodpowiednie słowa",
+      "description": "Maskuje słowa nieodpowiednie dla dzieci w nazwach aktywów, jednostkach i innym tekście zapisanym w blockchainie.",
+      "hiddenNotice": "Filtr treści ukrył niektóre słowa. Możesz go wyłączyć w ustawieniach."
+    },
     "title": "Ustawienia",
     "language": {
       "title": "Język",

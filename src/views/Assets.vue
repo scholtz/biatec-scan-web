@@ -86,10 +86,10 @@
                 class="text-sm text-white hover:text-blue-300 truncate block"
                 @click.stop
               >
-                {{ a.params?.name || a.params?.unitName || "Asset " + a.index }}
+                {{ safeText(a.params?.name || a.params?.unitName || '') || "Asset " + a.index }}
               </RouterLink>
               <div class="text-[10px] text-gray-400 truncate font-mono md:hidden">
-                #{{ a.index }} • {{ a.params?.unitName || "-" }}
+                #{{ a.index }} • {{ safeText(a.params?.unitName || '') || "-" }}
               </div>
             </div>
             <CopyToClipboard
@@ -97,13 +97,13 @@
               :text="a.index.toString()"
               :toast-message="
                 t('common.copiedAssetId', {
-                  name: a.params?.name || a.params?.unitName || 'Asset',
+                  name: safeText(a.params?.name || a.params?.unitName || '') || 'Asset',
                   id: a.index,
                 })
               "
               :title="
                 t('common.copyAssetId', {
-                  name: a.params?.name || a.params?.unitName || 'Asset',
+                  name: safeText(a.params?.name || a.params?.unitName || '') || 'Asset',
                   id: a.index,
                 })
               "
@@ -290,6 +290,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../composables/useContentFilter";
 import { reactive, watch, onMounted, onUnmounted, computed, ref, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";

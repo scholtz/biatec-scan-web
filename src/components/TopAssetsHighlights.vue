@@ -25,7 +25,7 @@
           <span class="text-[10px] text-gray-500 font-mono shrink-0 w-3">{{ i + 1 }}</span>
           <img :src="assetImageUrl(item.assetId ?? 0)" class="w-5 h-5 rounded shrink-0" />
           <span class="text-xs text-white truncate min-w-0 flex-1">
-            {{ item.name || item.unitName || "#" + item.assetId }}
+            {{ safeText(item.name || item.unitName || "") || "#" + item.assetId }}
           </span>
           <HelpTooltip
             :text="changeTooltip(card.metric, item)"
@@ -43,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../composables/useContentFilter";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { getAVMTradeReporterAPI } from "../api";

@@ -171,15 +171,14 @@
             </div>
             <div class="text-white font-medium truncate">
               {{
-                chainAsset.name ||
-                chainAsset.unitName ||
+                safeText(chainAsset.name || chainAsset.unitName) ||
                 `Asset ${chainAsset.id.toString()}`
               }}
             </div>
             <div class="text-sm text-gray-400">
               ID: {{ chainAsset.id.toString() }}
               <span v-if="chainAsset.unitName" class="text-gray-500">
-                · {{ chainAsset.unitName }}</span
+                · {{ safeText(chainAsset.unitName) }}</span
               >
             </div>
             <div class="text-xs text-gray-500 font-mono truncate">
@@ -312,7 +311,7 @@
                 </div>
                 <div class="text-sm text-gray-400">ID: {{ asset.index }}</div>
                 <div v-if="asset.params.unitName" class="text-sm text-gray-500">
-                  {{ asset.params.unitName }}
+                  {{ safeText(asset.params.unitName) }}
                 </div>
               </div>
               <div class="text-right">
@@ -741,6 +740,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../composables/useContentFilter";
 import { ref, computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
@@ -949,7 +949,7 @@ function formatNativeBalance(microUnits: bigint): string {
 
 // Format functions for display
 function formatAssetName(asset: BiatecAsset): string {
-  return asset.params.name || asset.params.unitName || `Asset ${asset.index}`;
+  return safeText(asset.params.name || asset.params.unitName || "") || `Asset ${asset.index}`;
 }
 
 function formatPoolName(pool: Pool): string {

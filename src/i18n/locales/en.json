@@ -611,6 +611,11 @@
     "switchToDark": "Switch to dark theme"
   },
   "settings": {
+    "contentFilter": {
+      "label": "Hide inappropriate words",
+      "description": "Masks words unsuitable for children in asset names, units and other text written to the blockchain.",
+      "hiddenNotice": "Some words are hidden by the content filter. You can turn it off in Settings."
+    },
     "title": "Settings",
     "language": {
       "title": "Language",
