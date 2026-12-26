@@ -66,7 +66,7 @@ const ROOT_PATTERN = new RegExp(
 
 /** Ordinary words and names that happen to contain a root. */
 const ALLOWED_PATTERN =
-  /harshit|akshit|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|bitchain|openisland|popornot/g;
+  /harshit|akshit|takeshita|dikshit|kshitij|shital|shitij|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|bitchain|openisland|popornot/g;
 
 /** Roots that are innocent inside a longer word ("застрахуй" = "insure"). */
 const WORD_START_ROOT = /^ху+[йе]/;
@@ -165,8 +165,11 @@ const ENDING = /^(?:s|er|ers|ed|ing|coins?|tokens?)?$/;
 // A real address or id practically always has a digit; shouted words do not.
 const IDENTIFIER =
   /(\b(?:(?=[A-Z]*[2-7])(?:[A-Z2-7]{58}|[A-Z2-7]{52})|0x[0-9a-fA-F]+|Qm[1-9A-HJ-NP-Za-km-z]{44}|baf[a-z2-7]{50,})\b)/;
-/** "BitChain", "iLoveIt": capitals that really separate words, unlike "sHiT". */
-const CAMEL_CASE = /^(?:\p{Ll}{2,})?(?:\p{Lu}+\p{Ll}+)+\p{N}*$/u;
+/**
+ * "BitChain", "iLoveIt", "NewsHitV2": capitals that really separate words,
+ * unlike "sHiT".
+ */
+const CAMEL_CASE = /^(?:\p{Ll}{2,})?(?:\p{Lu}+\p{Ll}+|\p{N}+)+$/u;
 /** Longer runs of one letter are cut, which also bounds regex backtracking. */
 const MAX_REPEAT = 3;
 
@@ -230,7 +233,6 @@ function findRoots(letters: Letter[], folded: string): [number, number][] {
     m.index + m[0].length,
   ]);
   // Positions where a capital follows a small letter ("Bit|Chain").
-  const camelCase = CAMEL_CASE.test(letters.map((l) => l.char).join(""));
   const joins: number[] = [];
   for (let i = 1; i < letters.length; i++) {
     if (/\p{Ll}/u.test(letters[i - 1].char) && /\p{Lu}/u.test(letters[i].char)) {
@@ -247,10 +249,14 @@ function findRoots(letters: Letter[], folded: string): [number, number][] {
       if (!WORD_START_PREFIXES.has(folded.slice(wordStart, start))) continue;
     }
     // Across a join only whole words count: "BlowJob", but not "BitChain".
-    if (camelCase && joins.some((join) => join > start && join < end)) {
+    if (joins.some((join) => join > start && join < end)) {
       const startsWord = start === 0 || joins.includes(start);
       const next = joins.find((join) => join >= end) ?? letters.length;
-      if (!startsWord || !ENDING.test(folded.slice(end, next))) continue;
+      // Judged up to the end of that word: what follows ("NFT") says nothing.
+      const head = letters.slice(0, next).map((l) => l.char).join("");
+      if (CAMEL_CASE.test(head) && (!startsWord || !ENDING.test(folded.slice(end, next)))) {
+        continue;
+      }
     }
     found.push([start, end]);
   }

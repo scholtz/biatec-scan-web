@@ -81,7 +81,7 @@ const UINT_TYPE = /^uint\d+$/;
 
 // Strings in the call are text the sender wrote; other types stay exact.
 const displayValue = computed(() =>
-  props.arg.type.includes("string") ? safeText(props.arg.formatted) : props.arg.formatted,
+  props.arg.containsText ? safeText(props.arg.formatted) : props.arg.formatted,
 );
 
 // Only offer a "best guess" link for plain uint values whose ARC56 description names
