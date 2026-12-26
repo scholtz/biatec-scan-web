@@ -613,7 +613,8 @@
   "settings": {
     "contentFilter": {
       "label": "Skrýt nevhodná slova",
-      "description": "Maskuje slova nevhodná pro děti v názvech aktiv, jednotkách a dalším textu zapsaném na blockchain."
+      "description": "Maskuje slova nevhodná pro děti v názvech aktiv, jednotkách a dalším textu zapsaném na blockchain.",
+      "hiddenNotice": "Některá slova skryl filtr obsahu. Můžete ho vypnout v nastavení."
     },
     "title": "Nastavení",
     "language": {

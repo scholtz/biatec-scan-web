@@ -57,12 +57,13 @@
     >
       {{ arg.formatted }}
     </p>
-    <p v-else class="text-gray-300 text-sm break-all font-mono">{{ arg.formatted }}</p>
+    <p v-else class="text-gray-300 text-sm break-all font-mono">{{ displayValue }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, PropType } from "vue";
+import { safeText } from "../../composables/useContentFilter";
 import type { DecodedAbiArg } from "../../utils/abi56";
 import {
   descriptionSuggestsAsset,
@@ -77,6 +78,11 @@ const props = defineProps({
 });
 
 const UINT_TYPE = /^uint\d+$/;
+
+// Strings in the call are text the sender wrote; other types stay exact.
+const displayValue = computed(() =>
+  props.arg.type.includes("string") ? safeText(props.arg.formatted) : props.arg.formatted,
+);
 
 // Only offer a "best guess" link for plain uint values whose ARC56 description names
 // asset/app - never for arbitrary bytes/strings, and never silently: always labelled "inferred".

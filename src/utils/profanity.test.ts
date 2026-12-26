@@ -24,6 +24,27 @@ describe("maskProfanity", () => {
     ["ПИЗДА", "П***А"],
     ["傻逼币", "傻*币"],
     ["( . Y . ) BOOBS", "( . Y . ) B***S"],
+    ["SHITASS", "S***A**"],
+    ["FUCKASS", "F***A**"],
+    ["BlowJob", "B******"],
+    ["AssHoles", "A******s"],
+    ["SHITcoin", "S***coin"],
+    ["FUCKing", "F***ing"],
+    ["fúck", "f***"],
+    ["fu\u0301ck", "f****"],
+    ["fu\u200Bck", "f****"],
+    ["нахуй", "нах**"],
+    ["СуперХуй", "СуперХ**"],
+    ["МегаХуйCoin", "МегаХ**Coin"],
+    ["fuCKYOU", "f***YOU"],
+    ["fUcKyOu", "f***yOu"],
+    ["sHiTcOiN", "s***cOiN"],
+    ["ShutTheFuCKUP", "ShutTheF***UP"],
+    ["Nazis", "N****"],
+    ["a55", "a**"],
+    ["5h1t", "5***"],
+    ["Cumshot", "C******"],
+    ["ABCDEFGHIJKLMNOPQRSTUVWXYZFUCKABCDEFGHIJKLMNOPQRSTUV", "ABCDEFGHIJKLMNOPQRSTUVWXYZF***ABCDEFGHIJKLMNOPQRSTUV"],
   ])("masks %s", (input, expected) => {
     expect(maskProfanity(input)).toBe(expected);
   });
@@ -44,6 +65,28 @@ describe("maskProfanity", () => {
     "Scunner Swank",
     "Shitake Mushroom",
     "Hashito",
+    "Yoshito",
+    "Matsushita",
+    "Ashita",
+    "Nishit",
+    "Snigger",
+    "Penistone",
+    "pussywillow",
+    "NFT455",
+    "Room455",
+    "Series455A",
+    "Block 53x",
+    "0xdeadbeef455a",
+    "0xab455cd",
+    "ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+    "Harshit",
+    "BitChain",
+    "bitchain",
+    "OpenIsland",
+    "CashIt",
+    "PopOrNot",
+    "застрахуй",
+    "FUCKSHITQQUOE3Z5RSLKI7CEGHSDBFJBWMJCVOY4HFWNGW3OYJULOILKLY",
     "Grape Rapeseed",
     "455",
     "USDC",
@@ -57,5 +100,12 @@ describe("maskProfanity", () => {
     const once = maskProfanity("Golden💩 Shit Coin");
     expect(once).toBe("Golden💩 S*** Coin");
     expect(maskProfanity(once)).toBe(once);
+  });
+
+  it("handles large on-chain values quickly", () => {
+    const started = performance.now();
+    maskProfanity("aB".repeat(16_000));
+    maskProfanity("s".repeat(32_000));
+    expect(performance.now() - started).toBeLessThan(500);
   });
 });

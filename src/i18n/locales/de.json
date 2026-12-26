@@ -613,7 +613,8 @@
   "settings": {
     "contentFilter": {
       "label": "Unangemessene Wörter verbergen",
-      "description": "Maskiert für Kinder ungeeignete Wörter in Asset-Namen, Einheiten und anderem auf die Blockchain geschriebenem Text."
+      "description": "Maskiert für Kinder ungeeignete Wörter in Asset-Namen, Einheiten und anderem auf die Blockchain geschriebenem Text.",
+      "hiddenNotice": "Einige Wörter wurden vom Inhaltsfilter verborgen. Er lässt sich in den Einstellungen ausschalten."
     },
     "title": "Einstellungen",
     "language": {

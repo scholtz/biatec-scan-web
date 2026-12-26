@@ -613,7 +613,8 @@
   "settings": {
     "contentFilter": {
       "label": "Nem megfelelő szavak elrejtése",
-      "description": "Kitakarja a gyermekek számára nem megfelelő szavakat az eszköznevekben, egységekben és a blokkláncra írt egyéb szövegekben."
+      "description": "Kitakarja a gyermekek számára nem megfelelő szavakat az eszköznevekben, egységekben és a blokkláncra írt egyéb szövegekben.",
+      "hiddenNotice": "A tartalomszűrő elrejtett néhány szót. A Beállításokban kikapcsolhatja."
     },
     "title": "Beállítások",
     "language": {

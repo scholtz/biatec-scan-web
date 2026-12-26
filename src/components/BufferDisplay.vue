@@ -67,6 +67,9 @@
       <p class="text-gray-300 text-sm break-all font-mono">
         {{ decodedValue }}
       </p>
+      <p v-if="isMasked" class="text-xs text-amber-400 mt-2" role="note">
+        {{ $t("settings.contentFilter.hiddenNotice") }}
+      </p>
     </div>
   </div>
 </template>
@@ -210,6 +213,11 @@ const decodedValue = computed(() => {
       return utf8Value.value === null ? hexValue.value : safeText(utf8Value.value);
   }
 });
+
+// Say so when the text shown (and copied from here) is not the text on chain.
+const isMasked = computed(
+  () => encoding.value === "utf8" && utf8Value.value !== null && decodedValue.value !== utf8Value.value,
+);
 
 // Auto-detect encoding on mount and whenever the value changes.
 watch(

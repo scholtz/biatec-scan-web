@@ -613,7 +613,8 @@
   "settings": {
     "contentFilter": {
       "label": "Skryť nevhodné slová",
-      "description": "Maskuje slová nevhodné pre deti v názvoch aktív, jednotkách a inom texte zapísanom na blockchain."
+      "description": "Maskuje slová nevhodné pre deti v názvoch aktív, jednotkách a inom texte zapísanom na blockchain.",
+      "hiddenNotice": "Niektoré slová skryl filter obsahu. Môžete ho vypnúť v nastaveniach."
     },
     "title": "Nastavenia",
     "language": {

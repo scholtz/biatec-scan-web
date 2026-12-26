@@ -94,14 +94,14 @@
 </template>
 
 <script setup lang="ts">
+import { useAssetInfo } from "../../composables/useAssetInfo";
 import type algosdk from "algosdk";
-import { PropType, ref, watch } from "vue";
+import { computed, PropType } from "vue";
 import { useI18n } from "vue-i18n";
 import TransactionStateDelta from "./TransactionStateDelta.vue";
 import { algorandService } from "../../services/algorandService";
 import { assetService } from "../../services/assetService";
 import { nativeTokenUnit } from "../../config/env";
-import { getTokenFromLocalStorage } from "../../scripts/algo/getTokenFromLocalStorage";
 
 const { locale } = useI18n();
 
@@ -120,34 +120,14 @@ const props = defineProps({
   },
 });
 
-const assetDecimals = ref<number>(0);
-const assetUnitName = ref<string>("");
-
-const loadAssetInfo = (assetId: bigint | number) => {
-  const asset = getTokenFromLocalStorage(assetId);
-  if (asset) {
-    assetDecimals.value = asset.decimals;
-    assetUnitName.value = asset.unitName;
-  } else {
-    assetService.requestAsset(assetId, () => {
-      const loadedAsset = getTokenFromLocalStorage(assetId);
-      if (loadedAsset) {
-        assetDecimals.value = loadedAsset.decimals;
-        assetUnitName.value = loadedAsset.unitName;
-      }
-    });
-  }
-};
-
-watch(
-  () => props.transaction,
-  (newTx) => {
-    if (newTx.assetTransferTransaction) {
-      loadAssetInfo(newTx.assetTransferTransaction.assetId);
-    }
-  },
-  { immediate: true }
-);
+const { assetInfo } = useAssetInfo(assetService);
+// Computed, so the name follows the content filter setting.
+const transferredAsset = computed(() => {
+  const assetId = props.transaction.assetTransferTransaction?.assetId;
+  return assetId === undefined ? null : assetInfo(assetId);
+});
+const assetDecimals = computed(() => transferredAsset.value?.decimals ?? 0);
+const assetUnitName = computed(() => transferredAsset.value?.unitName ?? "");
 
 const formatAddress = (address: string) => {
   if (!address) return "";

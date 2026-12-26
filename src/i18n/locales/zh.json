@@ -613,7 +613,8 @@
   "settings": {
     "contentFilter": {
       "label": "隐藏不当词语",
-      "description": "屏蔽资产名称、单位以及写入区块链的其他文本中不适合儿童的词语。"
+      "description": "屏蔽资产名称、单位以及写入区块链的其他文本中不适合儿童的词语。",
+      "hiddenNotice": "部分词语已被内容过滤器隐藏。可在设置中关闭。"
     },
     "title": "设置",
     "language": {

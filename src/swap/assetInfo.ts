@@ -10,7 +10,10 @@ import { safeText } from "../composables/useContentFilter";
 import { nativeTokenName, nativeTokenUnit } from "../config/env";
 import type { AssetParams } from "../types/algorand";
 import { getTokenFromAlgod } from "../scripts/algo/getTokenFromAlgod";
-import { getTokenFromLocalStorage } from "../scripts/algo/getTokenFromLocalStorage";
+import {
+  getRawToken,
+  getTokenFromLocalStorage,
+} from "../scripts/algo/getTokenFromLocalStorage";
 
 export interface SwapAssetInfo {
   id: bigint;
@@ -51,7 +54,8 @@ export function loadSwapAssetInfo(
   assetId: bigint,
   algod: algosdk.Algodv2
 ): Promise<SwapAssetInfo> {
-  const cached = getTokenFromLocalStorage(assetId);
+  // Raw values are kept; assetLabel and the picker mask when they render.
+  const cached = getRawToken(assetId);
   if (cached) return Promise.resolve(fromParams(assetId, cached));
   const key = assetId.toString();
   const existing = inflight.get(key);
@@ -59,7 +63,7 @@ export function loadSwapAssetInfo(
   const promise = getTokenFromAlgod(assetId, algod)
     .then((params) => {
       if (!params) throw new Error(`Asset ${assetId} not found`);
-      return fromParams(assetId, params);
+      return fromParams(assetId, getRawToken(assetId) ?? params);
     })
     .finally(() => inflight.delete(key));
   inflight.set(key, promise);

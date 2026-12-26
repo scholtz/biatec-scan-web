@@ -27,7 +27,7 @@
             @click="toggleBox(box)"
             class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-dark-800/60 transition-colors"
           >
-            <span class="font-mono text-sm text-white break-all">{{ box.label }}</span>
+            <span class="font-mono text-sm text-white break-all">{{ safeText(box.label) }}</span>
             <span class="text-xs text-gray-500 flex-shrink-0">
               {{ expandedKey === box.key ? "▲" : "▼" }}
             </span>
@@ -52,6 +52,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { safeText } from "../../composables/useContentFilter";
 import { Buffer } from "buffer";
 import { algorandService } from "../../services/algorandService";
 import BufferDisplay from "../BufferDisplay.vue";

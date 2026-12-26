@@ -105,6 +105,13 @@
             >
               {{ safeText(transaction.assetConfigTransaction.params.url) }}
             </a>
+            <p
+              v-if="safeText(transaction.assetConfigTransaction.params.url) !== transaction.assetConfigTransaction.params.url"
+              class="text-xs text-amber-400 col-span-3"
+              role="note"
+            >
+              {{ $t("settings.contentFilter.hiddenNotice") }}
+            </p>
           </div>
         </div>
 

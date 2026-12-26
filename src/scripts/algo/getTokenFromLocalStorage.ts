@@ -14,11 +14,12 @@ export const displayAssetParams = (params: AssetParams): AssetParams => ({
 export const getTokenFromLocalStorage = (
   assetIdInput: bigint | number
 ): AssetParams | null => {
-  const params = readToken(assetIdInput);
+  const params = getRawToken(assetIdInput);
   return params ? displayAssetParams(params) : null;
 };
 
-const readToken = (assetIdInput: bigint | number): AssetParams | null => {
+/** As written on chain: only for callers that mask where they render. */
+export const getRawToken = (assetIdInput: bigint | number): AssetParams | null => {
   if (typeof window === "undefined") {
     return null; // Ensure this runs only in the browser
   }

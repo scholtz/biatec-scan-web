@@ -613,7 +613,8 @@
   "settings": {
     "contentFilter": {
       "label": "Ocultar palabras inapropiadas",
-      "description": "Enmascara las palabras no aptas para niños en nombres de activos, unidades y otros textos escritos en la blockchain."
+      "description": "Enmascara las palabras no aptas para niños en nombres de activos, unidades y otros textos escritos en la blockchain.",
+      "hiddenNotice": "El filtro de contenido ha ocultado algunas palabras. Puedes desactivarlo en Ajustes."
     },
     "title": "Configuración",
     "language": {
