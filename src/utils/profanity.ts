@@ -66,7 +66,7 @@ const ROOT_PATTERN = new RegExp(
 
 /** Ordinary words and names that happen to contain a root. */
 const ALLOWED_PATTERN =
-  /harshit|akshit|takeshita|dikshit|kshitij|shital|shitij|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|booboo|bitchain|openisland|popornot/g;
+  /harshit|akshit|takeshita|dikshit|kshitij|shital|shitij|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|bitchat|bitchart|booboo|bitchain|openisland|popornot/g;
 
 /**
  * Roots that are innocent inside a longer word ("застрахуй" = insure,
@@ -278,7 +278,11 @@ function findRoots(letters: Letter[], folded: string): [number, number][] {
   return found;
 }
 
+/** Slovak and Czech words that only look listed once the accent is removed. */
+const ACCENTED_HARMLESS = new Set(["horný", "horná", "nudě"]);
+
 function maskChunk(chunk: string): string {
+  if (ACCENTED_HARMLESS.has(chunk.normalize("NFC").toLowerCase())) return chunk;
   const chars = Array.from(chunk);
   const letters = readLetters(chars, readsAsLeet(chunk));
   const foldedText = () => letters.map((letter) => letter.folded).join("");
