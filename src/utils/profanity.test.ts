@@ -67,6 +67,8 @@ describe("maskProfanity", () => {
     "Hashito",
     "Yoshito",
     "Takeshita",
+    "Booboo coin",
+    "BOOBOO",
     "Dikshit",
     "Kshitij",
     "Shital",
@@ -114,6 +116,10 @@ describe("maskProfanity", () => {
     const started = performance.now();
     maskProfanity("aB".repeat(16_000));
     maskProfanity("s".repeat(32_000));
+    // Shapes that reach the camel-case test.
+    maskProfanity(`${"1234567890".repeat(4)}fuCK`);
+    maskProfanity(`${"1234567890".repeat(4)}sHiT`);
+    maskProfanity("BlowJob".repeat(4_000));
     expect(performance.now() - started).toBeLessThan(500);
   });
 });

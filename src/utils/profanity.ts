@@ -66,7 +66,7 @@ const ROOT_PATTERN = new RegExp(
 
 /** Ordinary words and names that happen to contain a root. */
 const ALLOWED_PATTERN =
-  /harshit|akshit|takeshita|dikshit|kshitij|shital|shitij|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|bitchain|openisland|popornot/g;
+  /harshit|akshit|takeshita|dikshit|kshitij|shital|shitij|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|booboo|bitchain|openisland|popornot/g;
 
 /** Roots that are innocent inside a longer word ("застрахуй" = "insure"). */
 const WORD_START_ROOT = /^ху+[йе]/;
@@ -169,7 +169,9 @@ const IDENTIFIER =
  * "BitChain", "iLoveIt", "NewsHitV2": capitals that really separate words,
  * unlike "sHiT".
  */
-const CAMEL_CASE = /^(?:\p{Ll}{2,})?(?:\p{Lu}+\p{Ll}+|\p{N}+)+$/u;
+// Matches the longest such prefix. No nested quantifier may overlap another
+// (digits are taken one by one): chain text must not cause backtracking.
+const CAMEL_CASE = /^(?:\p{Ll}{2,})?(?:\p{Lu}+\p{Ll}+|\p{N})*/u;
 /** Longer runs of one letter are cut, which also bounds regex backtracking. */
 const MAX_REPEAT = 3;
 
@@ -239,6 +241,9 @@ function findRoots(letters: Letter[], folded: string): [number, number][] {
       joins.push(i);
     }
   }
+  // How many letters from the start are camel case, computed once per chunk.
+  const text = letters.map((l) => l.char).join("");
+  const camelLength = Array.from(CAMEL_CASE.exec(text)![0]).length;
   const found: [number, number][] = [];
   for (const match of folded.matchAll(ROOT_PATTERN)) {
     const start = match.index;
@@ -253,8 +258,7 @@ function findRoots(letters: Letter[], folded: string): [number, number][] {
       const startsWord = start === 0 || joins.includes(start);
       const next = joins.find((join) => join >= end) ?? letters.length;
       // Judged up to the end of that word: what follows ("NFT") says nothing.
-      const head = letters.slice(0, next).map((l) => l.char).join("");
-      if (CAMEL_CASE.test(head) && (!startsWord || !ENDING.test(folded.slice(end, next)))) {
+      if (next <= camelLength && (!startsWord || !ENDING.test(folded.slice(end, next)))) {
         continue;
       }
     }
