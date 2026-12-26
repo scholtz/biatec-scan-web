@@ -1,5 +1,6 @@
 import { Algodv2 } from "algosdk";
 import { AssetParams } from "../../types/algorand";
+import { displayAssetParams } from "./getTokenFromLocalStorage";
 
 export const getTokenFromAlgod = async (
   assetId: bigint,
@@ -23,5 +24,5 @@ export const getTokenFromAlgod = async (
     reserve: token.params.reserve,
   };
   localStorage.setItem(`asset_${assetId.toString()}`, JSON.stringify(params));
-  return params;
+  return displayAssetParams(params);
 };

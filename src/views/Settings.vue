@@ -49,6 +49,19 @@
         <p class="text-gray-300 text-sm">
           {{ $t('settings.preferences.description') }}
         </p>
+        <label class="flex items-start gap-3 cursor-pointer min-h-10">
+          <input
+            type="checkbox"
+            class="mt-1 w-4 h-4 shrink-0 accent-primary-600"
+            :checked="contentFilter"
+            data-testid="content-filter-toggle"
+            @change="onContentFilterChange"
+          />
+          <span class="min-w-0">
+            <span class="block text-sm font-medium text-gray-300">{{ $t('settings.contentFilter.label') }}</span>
+            <span class="block text-xs text-gray-400">{{ $t('settings.contentFilter.description') }}</span>
+          </span>
+        </label>
       </div>
     </div>
     
@@ -161,10 +174,16 @@ import {
   type NodeOverrides,
 } from "../config/nodeOverrides";
 import { THEME_MODES, useTheme } from "../composables/useTheme";
+import { useContentFilter } from "../composables/useContentFilter";
 import { checkNode, type NodeKind } from "../services/nodeCheck";
 
 const { mode, setMode } = useTheme();
 const { t } = useI18n();
+const { enabled: contentFilter, setEnabled: setContentFilter } = useContentFilter();
+
+function onContentFilterChange(event: Event) {
+  if (event.target instanceof HTMLInputElement) setContentFilter(event.target.checked);
+}
 
 interface NodeField {
   kind: NodeKind;

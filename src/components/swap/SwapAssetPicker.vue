@@ -86,7 +86,7 @@
                     {{ assetLabel(option) }}
                   </span>
                   <span class="block text-xs text-gray-400 truncate">
-                    {{ option.name }} · #{{ option.id }}
+                    {{ safeText(option.name) }} · #{{ option.id }}
                   </span>
                 </span>
                 <span
@@ -108,6 +108,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../../composables/useContentFilter";
 import { computed, nextTick, ref, watch } from "vue";
 import { getAVMTradeReporterAPI } from "../../api";
 import type { BiatecAsset } from "../../api/models";

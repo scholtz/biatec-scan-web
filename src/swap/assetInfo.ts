@@ -6,6 +6,7 @@
 // throttled to one algod lookup per 2 s for list pages, which is far too
 // slow for a picker that must resolve every held asset on open.
 import type algosdk from "algosdk";
+import { safeText } from "../composables/useContentFilter";
 import { nativeTokenName, nativeTokenUnit } from "../config/env";
 import type { AssetParams } from "../types/algorand";
 import { getTokenFromAlgod } from "../scripts/algo/getTokenFromAlgod";
@@ -40,7 +41,7 @@ export function isNativeAsset(assetId: bigint): boolean {
 }
 
 export function assetLabel(asset: SwapAssetInfo): string {
-  return asset.unitName || asset.name || `#${asset.id}`;
+  return safeText(asset.unitName || asset.name) || `#${asset.id}`;
 }
 
 const inflight = new Map<string, Promise<SwapAssetInfo>>();

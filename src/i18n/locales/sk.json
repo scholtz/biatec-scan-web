@@ -611,6 +611,10 @@
     "switchToDark": "Prepnúť na tmavú tému"
   },
   "settings": {
+    "contentFilter": {
+      "label": "Skryť nevhodné slová",
+      "description": "Maskuje slová nevhodné pre deti v názvoch aktív, jednotkách a inom texte zapísanom na blockchain."
+    },
     "title": "Nastavenia",
     "language": {
       "title": "Jazyk",

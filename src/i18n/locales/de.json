@@ -611,6 +611,10 @@
     "switchToDark": "Zum dunklen Design wechseln"
   },
   "settings": {
+    "contentFilter": {
+      "label": "Unangemessene Wörter verbergen",
+      "description": "Maskiert für Kinder ungeeignete Wörter in Asset-Namen, Einheiten und anderem auf die Blockchain geschriebenem Text."
+    },
     "title": "Einstellungen",
     "language": {
       "title": "Sprache",

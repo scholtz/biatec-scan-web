@@ -72,6 +72,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeText } from "../composables/useContentFilter";
 import { ref, computed, watch } from "vue";
 import { Buffer } from "buffer";
 import algosdk from "algosdk";
@@ -205,7 +206,8 @@ const decodedValue = computed(() => {
       return addressValue.value ?? hexValue.value;
     case "utf8":
     default:
-      return utf8Value.value ?? hexValue.value;
+      // Text written on chain (notes, state); the other encodings stay exact.
+      return utf8Value.value === null ? hexValue.value : safeText(utf8Value.value);
   }
 });
 
