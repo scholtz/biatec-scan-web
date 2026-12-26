@@ -57,10 +57,10 @@ const ROOTS = [
   "他妈的",
 ];
 
-// Each letter may repeat. Only letters that are not part of regex syntax occur
-// after "(", "?", "|" and ":" in ROOTS, so every letter can take the "+".
+// Each letter may repeat, so every letter takes a "+" (ROOTS has no letters that
+// are regex syntax). Not Chinese: "他妈妈的" (his mother's) is a different phrase.
 const ROOT_PATTERN = new RegExp(
-  ROOTS.map((root) => fold(root).replace(/\p{L}/gu, "$&+")).join("|"),
+  ROOTS.map((root) => fold(root).replace(/\p{L}/gu, (l) => (/\p{Script=Han}/u.test(l) ? l : `${l}+`))).join("|"),
   "gu",
 );
 
@@ -68,9 +68,14 @@ const ROOT_PATTERN = new RegExp(
 const ALLOWED_PATTERN =
   /harshit|akshit|takeshita|dikshit|kshitij|shital|shitij|mishit|nishit|cashit|hashit|ashita|yoshito|matsushita|yamashita|kinoshita|shiitake|shitake|scunthorpe|snigger|penistone|pussywillow|booboo|bitchain|openisland|popornot/g;
 
-/** Roots that are innocent inside a longer word ("застрахуй" = "insure"). */
-const WORD_START_ROOT = /^ху+[йе]/;
-const WORD_START_PREFIXES = new Set(["", "на", "по", "о"]);
+/**
+ * Roots that are innocent inside a longer word ("застрахуй" = insure,
+ * "колебаться" = hesitate): only at a word start or after a usual prefix.
+ */
+const WORD_START_ROOT = /^(?:ху+[йе]|е+б+а+т)/;
+const WORD_START_PREFIXES = new Set([
+  "", "на", "по", "о", "за", "вы", "у", "до", "про", "пере", "отъ", "разъ", "съ", "подъ", "долбо",
+]);
 
 /**
  * Words that are also part of harmless ones ("class", "cocktail", "analog"):
@@ -243,7 +248,13 @@ function findRoots(letters: Letter[], folded: string): [number, number][] {
   }
   // How many letters from the start are camel case, computed once per chunk.
   const text = letters.map((l) => l.char).join("");
-  const camelLength = Array.from(CAMEL_CASE.exec(text)![0]).length;
+  let camelLength = Array.from(CAMEL_CASE.exec(text)![0]).length;
+  // A closing acronym is a word too ("OpenISP", "BitCHF"), but only after a
+  // real one: "FuCK" is not.
+  const acronym = /\p{Lu}\p{Ll}{2,}(\p{Lu}{2,})$/u.exec(text);
+  if (acronym && Array.from(text.slice(0, -acronym[1].length)).length === camelLength) {
+    camelLength = letters.length;
+  }
   const found: [number, number][] = [];
   for (const match of folded.matchAll(ROOT_PATTERN)) {
     const start = match.index;
